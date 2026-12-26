@@ -5,7 +5,7 @@ Una sola base de código para **Android, iOS y navegador web** (PWA).
 
 ## Funciones
 
-- 📷 Foto de un plato → estimación de calorías y macros con IA (Claude, con tu propia clave).
+- 📷 Foto de un plato → estimación de calorías y macros con IA (Gemini, nivel gratuito de Google AI Studio).
 - 🎯 Objetivo: **bajar de peso**, **reducir grasa manteniéndote lean** o **desarrollar músculo**.
 - 🔥 Cálculo de TMB (Mifflin-St Jeor), gasto diario (TDEE), meta calórica y macros.
 - ⏱️ Panel "Hoy" en vivo: consumidas, quemadas y presupuesto restante.
@@ -27,7 +27,7 @@ Cualquier servidor estático sirve, por ejemplo `python3 -m http.server 8080`.
 ## Configuración
 
 1. **Google Sign-In (opcional)**: crea un ID de cliente OAuth 2.0 (Aplicación web) en Google Cloud Console, agrega tu origen (`http://localhost:8080` y tu dominio de Pages) y pégalo en [js/config.js](js/config.js).
-2. **Análisis de fotos**: en la app, ve a *Ajustes* y pega tu clave API de Claude. Se guarda solo en tu dispositivo.
+2. **Análisis de fotos (gratis)**: crea una clave API en [Google AI Studio](https://aistudio.google.com/apikey), en la app ve a *Ajustes* y pégala. Se guarda solo en tu dispositivo.
 
 ## Publicar en GitHub Pages
 
@@ -47,7 +47,7 @@ css/styles.css       Estilos (modo claro/oscuro)
 js/calc.js           Lógica de calorías y objetivos (pura, testeada)
 js/store.js          Almacenamiento local por usuario
 js/auth.js           Inicio de sesión con Google
-js/vision.js         Análisis de fotos con la API de Claude
+js/vision.js         Análisis de fotos con la Gemini API (nivel gratuito)
 js/health.js         Actividad: Health Connect e importación de archivos
 js/foods.js          Base pequeña de alimentos por 100 g
 js/config.js         Configuración pública (sin secretos)

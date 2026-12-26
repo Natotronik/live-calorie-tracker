@@ -55,5 +55,5 @@ Para la app nativa de Android, el inicio con Google también puede configurarse 
 ## Próximos pasos sugeridos
 
 1. **Sincronización en la nube** entre dispositivos: Google Drive `appDataFolder` (cifrado en cliente) o un backend mínimo (Supabase / Firebase) con el mismo `sub` de Google.
-2. **Análisis de fotos con backend**: mover la llamada a Claude a una función serverless para no exponer claves en el navegador.
+2. **Análisis de fotos con backend**: mover la llamada a Gemini a una función serverless para no exponer la clave en el navegador (el nivel gratuito tiene límites de uso).
 3. **Base de alimentos ampliada** (por ejemplo, una base abierta de nutrición).

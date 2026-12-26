@@ -254,7 +254,7 @@ function renderAdd() {
     const settings = store.getSettings();
     const box = $('#analysis');
     if (!settings.apiKey) {
-      box.innerHTML = '<p class="bad">Añade tu clave API de Claude en Ajustes para analizar fotos.</p>';
+      box.innerHTML = '<p class="bad">Añade tu clave API de Gemini en Ajustes para analizar fotos.</p>';
       return;
     }
     box.innerHTML = '<p class="muted">Analizando…</p>';
@@ -482,10 +482,10 @@ function renderSettings() {
     <section class="card">
       <h2>Ajustes</h2>
       <form id="settings-form" class="form">
-        <label>Clave API de Claude (para analizar fotos)
-          <input name="apiKey" type="password" value="${esc(s.apiKey)}" autocomplete="off" placeholder="sk-ant-…">
+        <label>Clave API de Gemini (gratis, para analizar fotos)
+          <input name="apiKey" type="password" value="${esc(s.apiKey)}" autocomplete="off" placeholder="AIza…">
         </label>
-        <p class="muted small">Se guarda solo en este dispositivo. Nunca la subas a GitHub.</p>
+        <p class="muted small">Créala gratis en Google AI Studio (aistudio.google.com). Se guarda solo en este dispositivo. Nunca la subas a GitHub.</p>
         <label>Modelo <input name="model" value="${esc(s.model)}"></label>
         <label class="check"><input type="checkbox" name="includeBurned" ${s.includeBurned ? 'checked' : ''}>
           Sumar calorías quemadas al presupuesto del día</label>
@@ -514,7 +514,7 @@ function renderSettings() {
     const f = new FormData(e.target);
     store.saveSettings({
       apiKey: String(f.get('apiKey')).trim(),
-      model: String(f.get('model')).trim() || 'claude-sonnet-5-6',
+      model: String(f.get('model')).trim() || 'gemini-3.8-flash',
       includeBurned: f.get('includeBurned') === 'on',
     });
     alert('Ajustes guardados');

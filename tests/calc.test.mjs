@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bmr, tdee, dailyTarget, macros, remainingBudget, validateProfile } from '../js/calc.js';
-import { parseFoodJson } from '../js/vision.js';
+import { parseFoodJson, extractGeminiText } from '../js/vision.js';
 import { parseActivityFile } from '../js/health.js';
 
 const male = { sex: 'male', age: 30, heightCm: 180, weightKg: 80, activity: 'moderate', goal: 'lose' };
@@ -66,6 +66,14 @@ test('parseFoodJson lee JSON dentro de texto y suma totales', () => {
   assert.equal(r.total.kcal, 510);
   assert.equal(r.total.protein_g, 51);
   assert.equal(r.confidence, 'medium');
+});
+
+test('extractGeminiText toma el texto de candidates y omite partes de pensamiento', () => {
+  const data = {
+    candidates: [{ content: { parts: [{ text: 'pensando', thought: true }, { text: '{"items":[]}' }] } }],
+  };
+  assert.equal(extractGeminiText(data), '{"items":[]}');
+  assert.equal(extractGeminiText({}), '');
 });
 
 test('parseFoodJson falla sin JSON', () => {

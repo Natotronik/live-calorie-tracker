@@ -21,7 +21,7 @@ export function dateKey(d) {
 
 // ---- Ajustes globales del dispositivo ----
 export function getSettings() {
-  return { apiKey: '', model: 'claude-sonnet-5-6', includeBurned: false, ...read(SETTINGS_KEY, {}) };
+  return { apiKey: '', model: 'gemini-3.8-flash', includeBurned: false, ...read(SETTINGS_KEY, {}) };
 }
 export function saveSettings(patch) {
   write(SETTINGS_KEY, { ...getSettings(), ...patch });

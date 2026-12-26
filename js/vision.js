@@ -1,7 +1,7 @@
-// Análisis de fotos de comida con la API de Claude (visión).
+// Análisis de fotos de comida con la Gemini API (nivel gratuito de Google AI Studio).
 // La clave API la pone el usuario en Ajustes y se guarda solo en su dispositivo.
 
-const API_URL = 'https://api.anthropic.com/v1/messages';
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 const SYSTEM = `Eres un nutricionista experto en estimar calorías y macronutrientes de platos a partir de fotos.
 Identifica cada alimento visible, estima su peso en gramos y sus valores nutricionales.
@@ -58,38 +58,41 @@ export function parseFoodJson(text) {
   return { items, total, confidence: data.confidence || 'low', notes: data.notes || '' };
 }
 
+// Gemini devuelve el texto en candidates[0].content.parts; ignora las partes de "pensamiento".
+export function extractGeminiText(data) {
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  return parts
+    .filter((p) => p.text && !p.thought)
+    .map((p) => p.text)
+    .join('');
+}
+
 export async function analyzeFoodPhoto({ apiKey, model, imageDataUrl, hint = '' }) {
-  if (!apiKey) throw new Error('Añade tu clave API de Claude en Ajustes');
+  if (!apiKey) throw new Error('Añade tu clave API de Gemini en Ajustes');
   const base64 = imageDataUrl.split(',')[1];
-  const res = await fetch(API_URL, {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      // Necesario para llamar a la API desde el navegador (uso personal con tu propia clave).
-      'anthropic-dangerous-direct-browser-access': 'true',
+      'x-goog-api-key': apiKey,
     },
     body: JSON.stringify({
-      model,
-      max_tokens: 1024,
-      system: SYSTEM,
-      messages: [
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [
         {
-          role: 'user',
-          content: [
-            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64 } },
-            { type: 'text', text: `Estima las calorías de este plato.${hint ? ' Contexto: ' + hint : ''}` },
+          parts: [
+            { inline_data: { mime_type: 'image/jpeg', data: base64 } },
+            { text: `Estima las calorías de este plato.${hint ? ' Contexto: ' + hint : ''}` },
           ],
         },
       ],
+      generationConfig: { responseMimeType: 'application/json' },
     }),
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`Error de la API (${res.status}): ${body.slice(0, 200)}`);
+    throw new Error(`Error de la API de Gemini (${res.status}): ${body.slice(0, 200)}`);
   }
   const data = await res.json();
-  const text = data.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-  return parseFoodJson(text);
+  return parseFoodJson(extractGeminiText(data));
 }

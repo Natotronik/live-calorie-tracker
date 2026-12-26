@@ -33,7 +33,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  // Solo cachea recursos del mismo origen. Las APIs (Claude, Google) pasan directo.
+  // Solo cachea recursos del mismo origen. Las APIs (Gemini, Google) pasan directo.
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
