@@ -1,0 +1,15 @@
+{
+  "name": "live-calorie-tracker",
+  "version": "0.1.0",
+  "description": "Live Calorie Tracker: calorías por foto, déficit calórico y seguimiento en vivo. PWA para Android, iOS y web.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
